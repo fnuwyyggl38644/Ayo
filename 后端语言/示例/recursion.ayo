@@ -1,0 +1,17 @@
+iṣẹ fib(n) {
+  bi n < 2 {
+    pada n
+  }
+  pada fib(n - 1) + fib(n - 2)
+}
+tẹjade(fib(10))
+ayipada total = 0
+fun i ninu iwọn(5) {
+  total = total + i
+}
+tẹjade(total)
+bi total > 5 {
+  tẹjade("ok")
+} bibẹẹkọ {
+  tẹjade("no")
+}

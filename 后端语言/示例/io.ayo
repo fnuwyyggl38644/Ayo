@@ -1,0 +1,9 @@
+je raw = ka("后端语言/示例/numbers.txt")
+je parts = split(raw, "\n")
+ayipada total = 0
+fun line ninu parts {
+  bi length(line) > 0 {
+    total = total + num(line)
+  }
+}
+tẹjade(total)

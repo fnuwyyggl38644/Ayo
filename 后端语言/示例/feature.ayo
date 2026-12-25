@@ -1,0 +1,6 @@
+je dice = die(6)
+tẹjade(expect(dice))
+tẹjade(expect(dice + dice))
+tẹjade(expect(weighted([1, 2, 3], [1, 2, 1])))
+seed(7)
+tẹjade(sample(die(100)))

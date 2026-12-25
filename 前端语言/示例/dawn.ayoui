@@ -1,0 +1,138 @@
+# dawn.ayoui — an alternate Àwòrán frontend for the Ayo browser.
+# It exercises maps, lists, field/index access, functions, conditions and colour
+# arithmetic while changing the layout, decoration, brand mark and palette.
+# Try from the repository root:
+#   ./前端语言/浏览器/ayo-browser render --out dawn.ppm --frontend 前端语言/示例/dawn.ayoui
+
+àwòrán "Ayo — Dawn" {
+  let cmd_run = "ṣiṣẹ́"
+  let cmd_example = "àpẹẹrẹ"
+  let cmd_clear = "nu"
+  let cmd_help = "ìrànwọ́"
+  let cmd_edit = "ṣàtúnṣe"
+  let cmd_quit = "jáde"
+  let cmd_finish = "parí"
+
+  let palette = {
+    top: rgb(24, 22, 48),
+    bottom: rgb(56, 35, 58),
+    panel: rgb(52, 39, 72),
+    raised: rgb(68, 52, 88),
+    border: rgb(131, 98, 130),
+    text: rgb(255, 243, 230),
+    dim: rgb(211, 187, 206),
+    accent: rgb(255, 155, 99),
+    gem: rgb(93, 211, 198),
+    good: rgb(157, 226, 160),
+    bad: rgb(255, 111, 139),
+    code: rgb(32, 27, 52),
+    ink: rgb(40, 20, 24),
+  }
+
+  let glow = [palette.gem, palette.good, palette.accent]
+  let syntax_glow = if len(glow) == 3 && 2 > 1 { glow[0] } else { palette.gem }
+
+  fn tint(colour, ground, ratio) {
+    return mix(colour, ground, ratio)
+  }
+
+  brand = {
+    language: "Ayo",
+    native: "Yorùbá",
+    tagline: "Yoruba finite distributions · lifting, sampling and expectation",
+    scheme: "ayo",
+    monogram: "Ay",
+    shape: 3,
+  }
+
+  theme = {
+    bg_top: palette.top,
+    bg_bottom: palette.bottom,
+    panel: palette.panel,
+    panel_alt: palette.raised,
+    border: palette.border,
+    text: palette.text,
+    dim: palette.dim,
+    accent: palette.accent,
+    accent2: palette.gem,
+    ok: palette.good,
+    err: palette.bad,
+    code_bg: palette.code,
+    on_accent: palette.ink,
+    syntax_string: tint(syntax_glow, palette.good, 0.42),
+  }
+
+  layout = "deck"
+  decor = "rings"
+
+  commands = {
+    run: { word: cmd_run, action: "execute" },
+    example: { word: cmd_example, action: "next_example" },
+    clear: { word: cmd_clear, action: "clear_output" },
+    help: { word: cmd_help, action: "show_help" },
+    edit: { word: cmd_edit, action: "begin_edit" },
+    quit: { word: cmd_quit, action: "quit" },
+    finish_edit: { word: cmd_finish, action: "finish_edit" },
+  }
+
+  labels = {
+    examples: "àwọn àpẹẹrẹ",
+    builtins: "iṣẹ́ inú",
+    syntax: "ọ̀nà kíkọ",
+    source: "orísun",
+    output: "àbájáde",
+    lines: "àwọn ìlà",
+  }
+
+  status = {
+    ready: "ready",
+    ok: "ok",
+    editing: "editing",
+    saved: "saved",
+    cleared: "cleared",
+    error: "error",
+    unknown: "unknown",
+  }
+
+  copy = {
+    empty_output: "(no output)",
+    empty_source: "(empty source)",
+    prompt: "›",
+    example_word: "example",
+    hint_idle: cmd_run + "  ·  " + cmd_example + " N  ·  " + cmd_help + "  ·  " + cmd_edit,
+    hint_edit: "type " + cmd_finish + " + Return",
+  }
+
+  cheats = [
+    ["flip(p)", "Bernoulli(p)"],
+    ["die(n)", "uniform 1..n"],
+    ["weighted(values, weights)", "weighted finite distribution"],
+    ["d + d", "independent product via lifting"],
+    ["sample(d)", "draw one outcome"],
+    ["expect(d)", "exact numeric mean"],
+    ["seed(n)", "reproducible generator"],
+    ["tẹjade(x)", "print"],
+  ]
+
+  help = {
+    title: cmd_help,
+    lines: [
+      cmd_run + " — execute the current source",
+      cmd_example + " N — open example N (Tab and arrows also switch)",
+      cmd_clear + " — clear output   " + cmd_quit + " — close/quit",
+      cmd_edit + " — open the editor   " + cmd_finish + " — finish editing",
+      "",
+      "Type a command in the bottom bar and press Return.",
+      "Tab or Up/Down switches examples; Esc clears the bar.",
+      "run executes the source; example N opens example N; clear erases output.",
+      "edit opens the multi-line editor. During editing, Return adds a line.",
+      "Finish editing by typing the end word in the bar and pressing Return.",
+      "Esc during editing cancels it. Ctrl-Q or the close button quits.",
+      "",
+      "flip, die, choose and weighted construct finite discrete distributions.",
+      "Arithmetic and comparisons lift over distributions; sample draws once, expect computes the exact mean, seed makes the generator reproducible.",
+      "",
+      "Esc, Return or Tab closes this panel.",
+    ],
+  }
+}
